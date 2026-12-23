@@ -2,7 +2,7 @@
 const NAAM = 'voorraad2-bestanden';
 const BESTANDEN = ['./', 'manifest.webmanifest', 'icoon-192.png', 'icoon-512.png', 'icoon-vol.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(NAAM).then((c) => c.addAll(BESTANDEN))); });
-// Enkel eigen opslag: de vorige tool staat op hetzelfde adres en heeft haar eigen opslag.
+// Enkel eigen opslag: op hetzelfde adres kunnen nog andere pagina's staan, met een eigen opslag.
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
