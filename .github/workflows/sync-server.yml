@@ -1,0 +1,35 @@
+name: Synchronisatieserver plaatsen
+
+# Plaatst de map sync-server op Cloudflare. Start nooit vanzelf: enkel via Actions, "Run workflow".
+# Nodig: de geheimen CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID. Zie sync-server/LEESMIJ.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plaatsen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controleren of de Cloudflare-gegevens ingevuld zijn
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "::error::Vul eerst de geheimen CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID in. Zie sync-server/LEESMIJ.md."
+            exit 1
+          fi
+
+      - name: Server plaatsen op Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: sync-server
+          wranglerVersion: "4"
+          command: deploy
