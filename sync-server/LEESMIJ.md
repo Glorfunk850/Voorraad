@@ -6,7 +6,7 @@ De app versleutelt alles op je toestel. De server bewaart enkel dat versleutelde
 
 ## Plaatsen
 
-Open [deze knop van Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/Glorfunk850/Voorraad/tree/main/sync-server), meld je aan en laat de naam `voorraad-sync` staan. Cloudflare maakt daarvoor in je GitHub-account een eigen kopie van deze map.
+De server staat op Cloudflare als Worker `voorraad`. Cloudflare bouwt hem vanzelf uit deze repository, met `wrangler.toml` in de hoofdmap. De website zelf staat enkel op GitHub Pages.
 
 ## Goed om te weten
 

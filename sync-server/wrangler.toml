@@ -1,6 +1,6 @@
 # Synchronisatieserver voor Voorraad. Werkt op het gratis abonnement van Cloudflare Workers. Zie LEESMIJ.md.
 # Wijzig name, class_name, new_sqlite_classes en tag niet: daarmee vindt Cloudflare de draaiende server en de bewaarde gegevens terug.
-name = "voorraad-sync"
+name = "voorraad"
 main = "worker.mjs"
 compatibility_date = "2025-06-01"
 workers_dev = true
