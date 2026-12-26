@@ -1,0 +1,14 @@
+# Laat Cloudflare vanuit deze repository de synchronisatieserver bouwen (map sync-server), niet de website.
+# Wijzig class_name, new_sqlite_classes en tag niet: daarmee vindt Cloudflare de bewaarde gegevens terug.
+name = "voorraad"
+main = "sync-server/worker.mjs"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "RUIMTE"
+class_name = "Ruimte"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ruimte"]
